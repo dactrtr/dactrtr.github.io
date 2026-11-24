@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: Tamaguito · Firmware update
 permalink: /tamaguito/flash/
 ---
@@ -7,32 +7,130 @@ permalink: /tamaguito/flash/
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 
 <style>
-  .tg-flash { max-width: 640px; }
-  .tg-flash section { margin: 2em 0; }
-  .tg-flash .tg-version { font-weight: bold; }
-  .tg-flash .tg-note {
-    border-left: 4px solid currentColor;
-    padding: 0.5em 1em;
-    margin: 1em 0;
+  .tg-flash {
+    max-width: 640px;
+    margin: 2em auto;
+    padding: 0 1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+    color: #20171f;
   }
-  .tg-flash .tg-unsupported { color: #b00020; }
-  .tg-flash ol li, .tg-flash ul li { margin-bottom: 0.4em; }
+  .tg-flash > * { width: 100%; }
+
+  /* Image slots: real image when present, labelled placeholder until then */
+  .tg-slot { position: relative; }
+  .tg-slot img { display: block; width: 100%; height: auto; }
+  .tg-slot .tg-placeholder {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #666;
+    border-radius: 8px;
+    color: #666;
+    font-size: 0.9em;
+    text-align: center;
+    padding: 1em;
+  }
+  .tg-slot.is-missing img { display: none; }
+  .tg-slot.is-missing .tg-placeholder { display: flex; }
+
+  .tg-logo .tg-placeholder { min-height: 160px; }
+  .tg-connect { width: 90%; }
+  .tg-connect .tg-placeholder { min-height: 200px; }
+
+  /* Guide panel */
+  .tg-guide {
+    width: 85%;
+    background: #fbfbf7;
+    border: 2px solid #20171f;
+    border-radius: 8px;
+    padding: 1.5em 1.75em;
+    box-sizing: border-box;
+  }
+  .tg-guide h2 { margin-top: 0; font-size: 1.3em; }
+  .tg-guide h3 { font-size: 1em; margin: 1.5em 0 0.5em; }
+  .tg-guide ol { padding-left: 1.25em; }
+  .tg-guide li { margin-bottom: 0.5em; }
+  .tg-guide .tg-warn { font-size: 0.9em; }
+  .tg-guide pre {
+    background: #20171f;
+    color: #fbfbf7;
+    border-radius: 6px;
+    padding: 1em;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-size: 0.85em;
+    line-height: 1.5;
+  }
+
+  /* Load button */
+  .tg-action { width: 75%; text-align: center; }
+  .tg-load {
+    display: block;
+    width: 100%;
+    padding: 0.9em 1em;
+    font-size: 1.3em;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    color: #fbfbf7;
+    background: #f95ba7;
+    border: 2px solid #20171f;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tg-load:hover { background: #e9194c; }
+  .tg-unsupported {
+    display: block;
+    border: 2px solid #e9194c;
+    border-radius: 8px;
+    padding: 1em;
+    color: #e9194c;
+  }
 </style>
 
 <div class="tg-flash">
-  <p>
-    Update your Tamaguito (Waveshare ESP32-S3-Touch-LCD-1.69) straight from the browser.
-    Plug the board in with a USB-C cable, press the button below, and pick the board's serial port.
-    You don't need to install anything.
-  </p>
 
-  <section>
-    <p class="tg-version" id="tg-version">Latest firmware: loading…</p>
-    <ul id="tg-changelog"></ul>
-  </section>
+  <div class="tg-slot tg-logo">
+    <img src="{{ '/tamaguito/flash/img/logo.png' | relative_url }}" alt="Tamaguito logo">
+    <div class="tg-placeholder">Tamaguito logo</div>
+  </div>
 
-  <section>
+  <div class="tg-slot tg-connect">
+    <img src="{{ '/tamaguito/flash/img/connect.png' | relative_url }}"
+         alt="Plug the board in over USB-C. Hold BOOT while plugging in if it isn't detected.">
+    <div class="tg-placeholder">How to connect the board (USB-C, BOOT and RESET buttons)</div>
+  </div>
+
+  <div class="tg-guide">
+    <h2>Update your Tamaguito</h2>
+    <ol>
+      <li>Open this page in desktop <strong>Chrome</strong> or <strong>Edge</strong>.</li>
+      <li>Plug the board into your computer with a USB-C cable that carries <strong>data</strong>. Some cables only charge.</li>
+      <li>Press <strong>LOAD</strong> below and pick the board's serial port.</li>
+      <li>Wait until the installer says it's done, then press <strong>RESET</strong> or unplug and replug the board.</li>
+    </ol>
+
+    <h3>Board not showing up?</h3>
+    <ol>
+      <li>Close anything else using the port (Arduino IDE, PlatformIO serial monitor, other tabs).</li>
+      <li>Unplug the board, <strong>hold BOOT</strong> while plugging it back in, then let go. That puts it in download mode. Press LOAD again.</li>
+    </ol>
+
+    <p class="tg-warn">
+      Updating keeps your pet and settings. If the installer offers to <strong>erase the device</strong>,
+      leave it unchecked: erasing wipes the save and your Tamaguito hatches from the egg again.
+    </p>
+
+    <h3>Update log</h3>
+    <pre><code id="tg-log">Loading…</code></pre>
+  </div>
+
+  <div class="tg-action">
     <esp-web-install-button manifest="{{ '/tamaguito/firmware/manifest.json' | relative_url }}">
+      <button slot="activate" class="tg-load">LOAD &#9655;</button>
       <span slot="unsupported" class="tg-unsupported">
         Your browser can't talk to USB serial devices. Open this page in desktop
         <strong>Chrome</strong> or <strong>Edge</strong> (Safari, Firefox and mobile browsers
@@ -42,44 +140,29 @@ permalink: /tamaguito/flash/
         Flashing needs a secure connection. Open this page over <strong>https://</strong>.
       </span>
     </esp-web-install-button>
+  </div>
 
-    <p class="tg-note">
-      Updating keeps your pet and settings. If the installer offers to <strong>erase the device</strong>,
-      leave it unchecked: erasing wipes the save and your Tamaguito starts over from the egg.
-    </p>
-  </section>
-
-  <section>
-    <h2>Trouble connecting?</h2>
-    <ol>
-      <li>Use a USB-C cable that carries <strong>data</strong>. Some cables only charge.</li>
-      <li>Close anything else that may be using the port (Arduino IDE, PlatformIO serial monitor, other browser tabs).</li>
-      <li>
-        If the board doesn't show up in the port list, or the connection fails: unplug it,
-        <strong>hold the BOOT button</strong> while plugging it back in, then release it.
-        That puts the board in download mode. Try the button again.
-      </li>
-      <li>After flashing from download mode, press <strong>RESET</strong> (or unplug and replug) to start the new firmware.</li>
-    </ol>
-  </section>
 </div>
 
 <script>
   (function () {
-    var versionEl = document.getElementById('tg-version');
-    var listEl = document.getElementById('tg-changelog');
+    // Show the placeholder for any image that hasn't been added yet
+    document.querySelectorAll('.tg-slot img').forEach(function (img) {
+      function missing() { img.parentNode.classList.add('is-missing'); }
+      if (img.complete && img.naturalWidth === 0) missing();
+      img.addEventListener('error', missing);
+    });
+
+    var logEl = document.getElementById('tg-log');
     fetch('{{ "/tamaguito/firmware/manifest.json" | relative_url }}', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (m) {
-        versionEl.textContent = 'Latest firmware: v' + m.version;
-        (m.changelog || []).forEach(function (line) {
-          var li = document.createElement('li');
-          li.textContent = line;
-          listEl.appendChild(li);
-        });
+        var lines = ['v' + m.version];
+        (m.changelog || []).forEach(function (line) { lines.push('- ' + line); });
+        logEl.textContent = lines.join('\n');
       })
       .catch(function () {
-        versionEl.textContent = "Couldn't load the firmware info. Try reloading the page.";
+        logEl.textContent = "Couldn't load the update log. Try reloading the page.";
       });
   })();
 </script>
