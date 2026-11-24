@@ -1,0 +1,21 @@
+{
+  "name": "Tamaguito",
+  "version": "0.1.0",
+  "new_install_prompt_erase": false,
+  "changelog": [
+    "First release: hatch, feed, pet and care for your Tamaguito.",
+    "Map with school, gym and playground; jankenpo and the ball game at the playground.",
+    "Settings: brightness, sound, alerts, screen off, body color and clock."
+  ],
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "tamaguito-0.1.0-merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
