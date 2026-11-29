@@ -141,7 +141,9 @@
     {% if page.body_class contains 'portfolio-landing' %}
     <canvas id="field" aria-hidden="true"></canvas>
     {% endif %}
+    {% unless page.hide_header %}
     {% include portfolio-header.html %}
+    {% endunless %}
     <div id="main" role="main" class="container">{{ content }}</div>
     {% unless page.body_class contains 'blog-landing' %}
     {% include portfolio-footer.html %}
