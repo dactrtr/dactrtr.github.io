@@ -1,22 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "new_install_prompt_erase": true,
   "changelog": [
-    "New look: round gauges instead of bars, a bigger pet screen, bigger foods and a tidier top bar.",
-    "A Communicating screen shows while the update page talks to your Tamaguito, and the screen stays on while you set up WiFi.",
-    "New graphics."
+    "The clock now sets itself even on networks that block internet time.",
+    "Messages from the internet arrive more reliably.",
+    "Updating from the web page keeps your pet, settings and WiFi."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.3-boot.bin",
+          "path": "tamaguito-0.0.5-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.3-app.bin",
+          "path": "tamaguito-0.0.5-app.bin",
           "offset": 57344
         }
       ]
