@@ -96,6 +96,19 @@ hide_header: true
     padding: 1em;
     color: #e9194c;
   }
+  /* WiFi form (Improv over Web Serial) */
+  .tg-wifi label { display: block; font-weight: bold; margin: 0.9em 0 0.3em; }
+  .tg-wifi input {
+    width: 100%; box-sizing: border-box; padding: 0.6em 0.7em; font-size: 1em;
+    border: 2px solid #20171f; border-radius: 6px; background: #fff; color: #20171f;
+  }
+  .tg-wifi button {
+    margin-top: 1em; padding: 0.7em 1.2em; font-size: 1em; font-weight: bold; cursor: pointer;
+    color: #fbfbf7; background: #20171f; border: 2px solid #20171f; border-radius: 6px;
+  }
+  .tg-wifi button:disabled { opacity: 0.5; cursor: wait; }
+  .tg-wifi-status { margin-top: 0.8em; min-height: 1.4em; }
+  .tg-wifi-status.is-bad { color: #e9194c; }
 </style>
 
 <div class="tg-flash">
@@ -149,7 +162,111 @@ hide_header: true
     </esp-web-install-button>
   </div>
 
+  <div class="tg-guide tg-wifi" id="tg-wifi">
+    <h2>WiFi</h2>
+    <p>
+      Give your Tamaguito a network so it can set its clock and read messages. It remembers up to
+      <strong>3</strong> networks (a new one is added, the oldest drops off) and uses whichever it finds.
+      Plug the board in, make sure its <strong>screen is on</strong>, close the installer above, then fill this in.
+      The name and password go only to the board, over the cable.
+    </p>
+    <form id="tg-wifi-form" autocomplete="off">
+      <label for="tg-ssid">Network name</label>
+      <input id="tg-ssid" type="text" maxlength="32" required>
+      <label for="tg-pass">Password (empty for an open network)</label>
+      <input id="tg-pass" type="password" maxlength="64">
+      <button type="submit" id="tg-wifi-go">Send to my Tamaguito</button>
+    </form>
+    <div class="tg-wifi-status" id="tg-wifi-status" role="status"></div>
+  </div>
+
 </div>
+
+<script>
+  // Minimal Improv Wi-Fi client (https://www.improv-wifi.com/serial/): one RPC, "send Wi-Fi settings".
+  (function () {
+    var form = document.getElementById('tg-wifi-form');
+    if (!form) return;
+    var go = document.getElementById('tg-wifi-go');
+    var statusEl = document.getElementById('tg-wifi-status');
+    function say(text, bad) { statusEl.textContent = text; statusEl.className = 'tg-wifi-status' + (bad ? ' is-bad' : ''); }
+    if (!('serial' in navigator)) {
+      go.disabled = true;
+      say('This browser cannot talk to USB devices. Use desktop Chrome or Edge.', true);
+      return;
+    }
+    var HEADER = [0x49, 0x4d, 0x50, 0x52, 0x4f, 0x56];
+    function packet(type, data) {
+      var b = HEADER.concat([1, type, data.length], data);
+      var sum = 0;
+      b.forEach(function (v) { sum = (sum + v) & 255; });
+      b.push(sum);
+      return new Uint8Array(b);
+    }
+    function wifiRpc(ssid, pass) {
+      var inner = [ssid.length].concat(Array.from(ssid), [pass.length], Array.from(pass));
+      return packet(3, [1, inner.length].concat(inner));
+    }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    // Reads the port until the board says Provisioned (state 4) or reports an error.
+    async function readResult(reader, timeoutMs) {
+      var buf = [];
+      var end = Date.now() + timeoutMs;
+      var failed = false;
+      while (Date.now() < end) {
+        var got = await Promise.race([reader.read(), wait(500).then(function () { return null; })]);
+        if (got && got.value) buf = buf.concat(Array.from(got.value));
+        if (got && got.done) break;
+        for (var i = 0; i + 9 < buf.length + 0; i++) {
+          if (HEADER.every(function (h, k) { return buf[i + k] === h; })) {
+            var len = buf[i + 8];
+            if (buf.length < i + 10 + len) break;
+            var type = buf[i + 7], first = buf[i + 9];
+            if (type === 1 && first === 4) return 'ok';
+            if (type === 2 && first !== 0) failed = first;
+            buf.splice(0, i + 10 + len);
+            i = -1;
+          }
+        }
+        if (failed) return 'fail';
+      }
+      return 'timeout';
+    }
+
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var enc = new TextEncoder();
+      var ssid = enc.encode(document.getElementById('tg-ssid').value);
+      var pass = enc.encode(document.getElementById('tg-pass').value);
+      if (ssid.length < 1 || ssid.length > 32 || pass.length > 64) { say('The name takes 1 to 32 characters and the password up to 64.', true); return; }
+      go.disabled = true;
+      var port = null, reader = null;
+      try {
+        say('Pick your board in the list…');
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+        reader = port.readable.getReader();
+        say('Waiting for the board to wake up…');
+        await wait(2500);  // opening the port restarts the board
+        var writer = port.writable.getWriter();
+        await writer.write(wifiRpc(ssid, pass));
+        writer.releaseLock();
+        say('Joining the network… (up to 15 seconds)');
+        var res = await readResult(reader, 20000);
+        if (res === 'ok') say('Done. Your Tamaguito saved the network.');
+        else if (res === 'fail') say('The board could not join that network. Check the name and password.', true);
+        else say('No answer from the board. Is the screen on and the installer closed?', true);
+      } catch (e) {
+        say('Could not open the port. Close other tabs or programs using it and try again.', true);
+      } finally {
+        try { if (reader) { await reader.cancel(); reader.releaseLock(); } } catch (e) {}
+        try { if (port) await port.close(); } catch (e) {}
+        go.disabled = false;
+      }
+    });
+  })();
+</script>
 
 <script>
   (function () {

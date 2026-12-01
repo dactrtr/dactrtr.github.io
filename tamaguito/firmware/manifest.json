@@ -1,18 +1,19 @@
 {
   "name": "Tamaguito",
-  "version": "0.1.0",
+  "version": "0.0.2",
   "new_install_prompt_erase": false,
   "changelog": [
-    "First release: hatch, feed, pet and care for your Tamaguito.",
-    "Map with school, gym and playground; jankenpo and the ball game at the playground.",
-    "Settings: brightness, sound, alerts, screen off, body color and clock."
+    "WiFi: up to 3 saved networks, set from the flasher page; Settings has Forget WiFi.",
+    "Messages from the internet: one line of text and a picture, shown once.",
+    "Header icons for WiFi, charging and updates; steps counted by the firmware.",
+    "Your own food drawings, a silent pet by default and smoother ball game."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.1.0-merged.bin",
+          "path": "tamaguito-0.0.2-merged.bin",
           "offset": 0
         }
       ]
