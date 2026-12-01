@@ -214,8 +214,13 @@ hide_header: true
       var buf = [];
       var end = Date.now() + timeoutMs;
       var failed = false;
+      // Keep one read in flight across loop turns: a read that loses the race
+      // against the 500 ms tick is reused next turn, so its bytes aren't lost.
+      var pending = null;
       while (Date.now() < end) {
-        var got = await Promise.race([reader.read(), wait(500).then(function () { return null; })]);
+        if (!pending) pending = reader.read();
+        var got = await Promise.race([pending, wait(500).then(function () { return null; })]);
+        if (got) pending = null;
         if (got && got.value) buf = buf.concat(Array.from(got.value));
         if (got && got.done) break;
         for (var i = 0; i + 9 < buf.length + 0; i++) {

@@ -1,19 +1,18 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "new_install_prompt_erase": false,
   "changelog": [
-    "WiFi: save up to 3 networks from the update page, and forget them in Settings.",
-    "Receive messages from the internet, with a picture.",
-    "Step counting fixed.",
-    "New graphics, a silent pet by default and a smoother ball game."
+    "New look: round gauges instead of bars, a bigger pet screen, bigger foods and a tidier top bar.",
+    "A Communicating screen shows while the update page talks to your Tamaguito, and the screen stays on while you set up WiFi.",
+    "New graphics."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.2-merged.bin",
+          "path": "tamaguito-0.0.3-merged.bin",
           "offset": 0
         }
       ]
