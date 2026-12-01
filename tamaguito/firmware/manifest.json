@@ -3,10 +3,10 @@
   "version": "0.0.2",
   "new_install_prompt_erase": false,
   "changelog": [
-    "WiFi: up to 3 saved networks, set from the flasher page; Settings has Forget WiFi.",
-    "Messages from the internet: one line of text and a picture, shown once.",
-    "Header icons for WiFi, charging and updates; steps counted by the firmware.",
-    "Your own food drawings, a silent pet by default and smoother ball game."
+    "WiFi: save up to 3 networks from the update page, and forget them in Settings.",
+    "Receive messages from the internet, with a picture.",
+    "Step counting fixed.",
+    "New graphics, a silent pet by default and a smoother ball game."
   ],
   "builds": [
     {
