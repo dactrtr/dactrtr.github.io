@@ -109,6 +109,16 @@ hide_header: true
   .tg-wifi button:disabled { opacity: 0.5; cursor: wait; }
   .tg-wifi-status { margin-top: 0.8em; min-height: 1.4em; }
   .tg-wifi-status.is-bad { color: #e9194c; }
+  .tg-wifi-list { list-style: none; padding: 0; margin: 1em 0 0; }
+  .tg-wifi-list li { margin: 0 0 0.4em; }
+  .tg-wifi-list button {
+    margin: 0; width: 100%; display: flex; align-items: center; gap: 0.75em; text-align: left;
+    background: #fff; color: #20171f; font-weight: normal;
+  }
+  .tg-wifi-list button[aria-pressed="true"] { background: #f95ba7; color: #fbfbf7; font-weight: bold; }
+  .tg-wifi-list .tg-net-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tg-wifi-list .tg-net-meta { font-family: monospace; white-space: nowrap; }
+  .tg-wifi [hidden] { display: none !important; }
 </style>
 
 <div class="tg-flash">
@@ -167,14 +177,21 @@ hide_header: true
     <p>
       Give your Tamaguito a network so it can set its clock and read messages. It remembers up to
       <strong>3</strong> networks (a new one is added, the oldest drops off) and uses whichever it finds.
-      Plug the board in, make sure its <strong>screen is on</strong>, close the installer above, then fill this in.
-      The name and password go only to the board, over the cable.
+      Plug the board in, make sure its <strong>screen is on</strong> and close the installer above.
+      Press <strong>Find networks</strong>: your Tamaguito looks for WiFi around it, you pick one and type its password.
+      The password goes only to the board, over the cable.
     </p>
-    <form id="tg-wifi-form" autocomplete="off">
-      <label for="tg-ssid">Network name</label>
-      <input id="tg-ssid" type="text" maxlength="32" required>
-      <label for="tg-pass">Password (empty for an open network)</label>
-      <input id="tg-pass" type="password" maxlength="64">
+    <button type="button" id="tg-wifi-scan">Find networks</button>
+    <ul class="tg-wifi-list" id="tg-wifi-list" hidden></ul>
+    <form id="tg-wifi-form" autocomplete="off" hidden>
+      <div id="tg-ssid-row" hidden>
+        <label for="tg-ssid">Network name</label>
+        <input id="tg-ssid" type="text" maxlength="32">
+      </div>
+      <div id="tg-pass-row">
+        <label for="tg-pass">Password for <span id="tg-pass-for">this network</span></label>
+        <input id="tg-pass" type="password" maxlength="64">
+      </div>
       <button type="submit" id="tg-wifi-go">Send to my Tamaguito</button>
     </form>
     <div class="tg-wifi-status" id="tg-wifi-status" role="status"></div>
@@ -183,19 +200,34 @@ hide_header: true
 </div>
 
 <script>
-  // Minimal Improv Wi-Fi client (https://www.improv-wifi.com/serial/): one RPC, "send Wi-Fi settings".
+  // Minimal Improv Wi-Fi serial client (https://www.improv-wifi.com/serial/).
+  // The board scans (RPC 0x04, answered by app/net in the firmware); the page lists the
+  // networks, asks for the password and sends it (RPC 0x01). One port stays open for both steps.
   (function () {
+    var scanBtn = document.getElementById('tg-wifi-scan');
+    if (!scanBtn) return;
+    var listEl = document.getElementById('tg-wifi-list');
     var form = document.getElementById('tg-wifi-form');
-    if (!form) return;
+    var ssidRow = document.getElementById('tg-ssid-row');
+    var ssidIn = document.getElementById('tg-ssid');
+    var passRow = document.getElementById('tg-pass-row');
+    var passIn = document.getElementById('tg-pass');
+    var passFor = document.getElementById('tg-pass-for');
     var go = document.getElementById('tg-wifi-go');
     var statusEl = document.getElementById('tg-wifi-status');
     function say(text, bad) { statusEl.textContent = text; statusEl.className = 'tg-wifi-status' + (bad ? ' is-bad' : ''); }
+    function busy(on) { scanBtn.disabled = on; go.disabled = on; listEl.querySelectorAll('button').forEach(function (b) { b.disabled = on; }); }
+
     if (!('serial' in navigator)) {
-      go.disabled = true;
+      scanBtn.disabled = true;
       say('This browser cannot talk to USB devices. Use desktop Chrome or Edge.', true);
       return;
     }
-    var HEADER = [0x49, 0x4d, 0x50, 0x52, 0x4f, 0x56];
+
+    var HEADER = [0x49, 0x4d, 0x50, 0x52, 0x4f, 0x56];  // "IMPROV"
+    var TYPE_STATE = 1, TYPE_ERROR = 2, TYPE_RPC = 3, TYPE_RESULT = 4;
+    var CMD_WIFI = 1, CMD_NETWORKS = 4, STATE_PROVISIONED = 4;
+
     function packet(type, data) {
       var b = HEADER.concat([1, type, data.length], data);
       var sum = 0;
@@ -203,71 +235,169 @@ hide_header: true
       b.push(sum);
       return new Uint8Array(b);
     }
-    function wifiRpc(ssid, pass) {
-      var inner = [ssid.length].concat(Array.from(ssid), [pass.length], Array.from(pass));
-      return packet(3, [1, inner.length].concat(inner));
-    }
+    function rpc(cmd, data) { return packet(TYPE_RPC, [cmd, data.length].concat(data)); }
     function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-    // Reads the port until the board says Provisioned (state 4) or reports an error.
-    async function readResult(reader, timeoutMs) {
-      var buf = [];
-      var end = Date.now() + timeoutMs;
-      var failed = false;
-      // Keep one read in flight across loop turns: a read that loses the race
-      // against the 500 ms tick is reused next turn, so its bytes aren't lost.
-      var pending = null;
-      while (Date.now() < end) {
-        if (!pending) pending = reader.read();
-        var got = await Promise.race([pending, wait(500).then(function () { return null; })]);
-        if (got) pending = null;
-        if (got && got.value) buf = buf.concat(Array.from(got.value));
-        if (got && got.done) break;
-        for (var i = 0; i + 9 < buf.length + 0; i++) {
-          if (HEADER.every(function (h, k) { return buf[i + k] === h; })) {
-            var len = buf[i + 8];
-            if (buf.length < i + 10 + len) break;
-            var type = buf[i + 7], first = buf[i + 9];
-            if (type === 1 && first === 4) return 'ok';
-            if (type === 2 && first !== 0) failed = first;
-            buf.splice(0, i + 10 + len);
-            i = -1;
-          }
-        }
-        if (failed) return 'fail';
-      }
-      return 'timeout';
+    // ---- serial link: one open port, a byte buffer and a single read kept in flight ----
+    var link = null;
+
+    async function openLink() {
+      var port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      link = { port: port, reader: port.readable.getReader(), writer: port.writable.getWriter(), buf: [], pending: null };
+      await wait(2500);  // opening the port restarts the board
     }
 
-    form.addEventListener('submit', async function (ev) {
-      ev.preventDefault();
-      var enc = new TextEncoder();
-      var ssid = enc.encode(document.getElementById('tg-ssid').value);
-      var pass = enc.encode(document.getElementById('tg-pass').value);
-      if (ssid.length < 1 || ssid.length > 32 || pass.length > 64) { say('The name takes 1 to 32 characters and the password up to 64.', true); return; }
-      go.disabled = true;
-      var port = null, reader = null;
+    async function closeLink() {
+      if (!link) return;
+      var l = link; link = null;
+      try { await l.reader.cancel(); } catch (e) {}
+      try { l.reader.releaseLock(); } catch (e) {}
+      try { l.writer.releaseLock(); } catch (e) {}
+      try { await l.port.close(); } catch (e) {}
+    }
+
+    // Next complete Improv packet {type, data}, or null when the deadline passes.
+    // Log text the firmware prints between packets is skipped.
+    async function nextPacket(deadline) {
+      var buf = link.buf;
+      while (true) {
+        for (var i = 0; i + 9 <= buf.length; i++) {
+          if (!HEADER.every(function (h, k) { return buf[i + k] === h; })) continue;
+          var len = buf[i + 8], total = 10 + len;
+          if (buf.length < i + total) break;  // header found, rest still coming
+          var sum = 0;
+          for (var k = i; k < i + total - 1; k++) sum = (sum + buf[k]) & 255;
+          var pk = buf.slice(i, i + total);
+          buf.splice(0, i + total);
+          i = -1;
+          if (sum !== pk[total - 1]) continue;  // corrupted: drop it
+          return { type: pk[7], data: pk.slice(9, 9 + len) };
+        }
+        if (buf.length > 4096) buf.splice(0, buf.length - 64);  // only noise so far
+        if (Date.now() >= deadline) return null;
+        if (!link.pending) link.pending = link.reader.read();
+        var got = await Promise.race([link.pending, wait(300).then(function () { return null; })]);
+        if (!got) continue;
+        link.pending = null;
+        if (got.done) throw new Error('port closed');
+        Array.prototype.push.apply(buf, Array.from(got.value));
+      }
+    }
+
+    // Result strings: [cmd, len, l1, s1..., l2, s2...]
+    function resultStrings(data) {
+      var out = [], i = 2, dec = new TextDecoder();
+      while (i < data.length) { var n = data[i]; out.push(dec.decode(new Uint8Array(data.slice(i + 1, i + 1 + n)))); i += 1 + n; }
+      return out;
+    }
+
+    // ---- scan ----
+    var chosen = null;  // {ssid, secured} or {manual: true}
+
+    function bars(rssi) { return rssi >= -55 ? '▂▄▆█' : rssi >= -67 ? '▂▄▆_' : rssi >= -78 ? '▂▄__' : '▂___'; }
+
+    function pick(net, btn) {
+      chosen = net;
+      listEl.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      form.hidden = false;
+      ssidRow.hidden = !net.manual;
+      passRow.hidden = !net.manual && !net.secured;
+      passFor.textContent = net.manual ? 'this network (empty if open)' : net.ssid;
+      passIn.value = '';
+      say('');
+      (net.manual ? ssidIn : net.secured ? passIn : go).focus();
+    }
+
+    function addRow(label, meta, net) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      var n = document.createElement('span'); n.className = 'tg-net-name'; n.textContent = label;
+      var m = document.createElement('span'); m.className = 'tg-net-meta'; m.textContent = meta;
+      b.appendChild(n); b.appendChild(m);
+      b.addEventListener('click', function () { pick(net, b); });
+      li.appendChild(b);
+      listEl.appendChild(li);
+    }
+
+    function showList(nets) {
+      listEl.textContent = '';
+      nets.forEach(function (net) { addRow(net.ssid, (net.secured ? '🔒 ' : '') + bars(net.rssi), net); });
+      addRow('Other network…', '', { manual: true });
+      listEl.hidden = false;
+    }
+
+    scanBtn.addEventListener('click', async function () {
+      busy(true);
+      form.hidden = true;
+      chosen = null;
       try {
-        say('Pick your board in the list…');
-        port = await navigator.serial.requestPort();
-        await port.open({ baudRate: 115200 });
-        reader = port.readable.getReader();
-        say('Waiting for the board to wake up…');
-        await wait(2500);  // opening the port restarts the board
-        var writer = port.writable.getWriter();
-        await writer.write(wifiRpc(ssid, pass));
-        writer.releaseLock();
-        say('Joining the network… (up to 15 seconds)');
-        var res = await readResult(reader, 20000);
-        if (res === 'ok') say('Done. Your Tamaguito saved the network.');
-        else if (res === 'fail') say('The board could not join that network. Check the name and password.', true);
-        else say('No answer from the board. Is the screen on and the installer closed?', true);
+        if (!link) { say('Pick your board in the list…'); await openLink(); }
+        say('Your Tamaguito is looking for networks…');
+        await link.writer.write(rpc(CMD_NETWORKS, []));
+        var seen = {}, deadline = Date.now() + 15000, finished = false;
+        while (!finished) {
+          var p = await nextPacket(deadline);
+          if (!p) break;
+          if (p.type === TYPE_ERROR && p.data[0] !== 0) break;
+          if (p.type !== TYPE_RESULT || p.data[0] !== CMD_NETWORKS) continue;
+          if (p.data[1] === 0) { finished = true; break; }  // empty result = end of list
+          var s = resultStrings(p.data);
+          if (!s[0]) continue;  // hidden network
+          var net = { ssid: s[0], rssi: parseInt(s[1], 10) || -100, secured: s[2] === 'YES' };
+          if (!seen[net.ssid] || seen[net.ssid].rssi < net.rssi) seen[net.ssid] = net;
+        }
+        var nets = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return b.rssi - a.rssi; });
+        showList(nets);
+        if (!finished) say('No answer from the board. Is the screen on and the installer closed? You can still type the network yourself.', true);
+        else if (!nets.length) say('No networks found. Move closer to the router and press Find networks again, or type it yourself.', true);
+        else say('Pick your network.');
       } catch (e) {
+        await closeLink();
         say('Could not open the port. Close other tabs or programs using it and try again.', true);
       } finally {
-        try { if (reader) { await reader.cancel(); reader.releaseLock(); } } catch (e) {}
-        try { if (port) await port.close(); } catch (e) {}
-        go.disabled = false;
+        busy(false);
+      }
+    });
+
+    // ---- join ----
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (!chosen) return;
+      var enc = new TextEncoder();
+      var ssid = enc.encode(chosen.manual ? ssidIn.value : chosen.ssid);
+      var pass = enc.encode(passRow.hidden ? '' : passIn.value);
+      if (ssid.length < 1 || ssid.length > 32 || pass.length > 64) { say('The name takes 1 to 32 characters and the password up to 64.', true); return; }
+      busy(true);
+      try {
+        if (!link) { say('Pick your board in the list…'); await openLink(); }
+        var inner = [ssid.length].concat(Array.from(ssid), [pass.length], Array.from(pass));
+        await link.writer.write(rpc(CMD_WIFI, inner));
+        say('Joining the network… (up to 15 seconds)');
+        var res = 'timeout', deadline = Date.now() + 20000;
+        while (true) {
+          var p = await nextPacket(deadline);
+          if (!p) break;
+          if (p.type === TYPE_STATE && p.data[0] === STATE_PROVISIONED) { res = 'ok'; break; }
+          if (p.type === TYPE_ERROR && p.data[0] !== 0) { res = 'fail'; break; }
+        }
+        if (res === 'ok') {
+          say('Done. Your Tamaguito saved the network.');
+          await closeLink();
+        } else if (res === 'fail') {
+          say('The board could not join that network. Check the password and try again.', true);
+          passIn.select();
+        } else {
+          say('No answer from the board. Is the screen on and the installer closed?', true);
+          await closeLink();
+        }
+      } catch (e) {
+        await closeLink();
+        say('Lost the connection to the board. Plug it in and try again.', true);
+      } finally {
+        busy(false);
       }
     });
   })();
