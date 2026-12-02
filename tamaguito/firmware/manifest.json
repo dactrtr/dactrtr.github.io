@@ -1,25 +1,23 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The pet asks again, every so often, while it is still hungry or bored.",
-    "New: study with the pet. At School swipe up to start a 15, 25 or 45 minute pomodoro; the screen dims a lot, below the lowest brightness in Settings, and the pet studies. The counting lesson is now a swipe down.",
+    "While the pet studies the screen dims much more, below the lowest brightness in Settings.",
     "While it studies, pictures and messages wait until it is done, and studying stops if the pet gets sick.",
-    "The daily alarm at Home is gone.",
-    "Swiping sideways at Home leans the head harder the faster you swipe.",
-    "The screen is a little less bright at the top level, to save battery."
+    "A swipe down while studying no longer starts the counting lesson.",
+    "The double press of the button at the Playground no longer starts a game when the pet is sick."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.7-boot.bin",
+          "path": "tamaguito-0.0.8-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.7-app.bin",
+          "path": "tamaguito-0.0.8-app.bin",
           "offset": 57344
         }
       ]
