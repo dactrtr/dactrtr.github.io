@@ -4,7 +4,8 @@
   "new_install_prompt_erase": true,
   "changelog": [
     "The pet asks again, every so often, while it is still hungry or bored.",
-    "New: study with the pet. At School swipe up to start a 15, 25 or 45 minute pomodoro; the screen dims and the pet studies. The counting lesson is now a swipe down.",
+    "New: study with the pet. At School swipe up to start a 15, 25 or 45 minute pomodoro; the screen dims a lot, below the lowest brightness in Settings, and the pet studies. The counting lesson is now a swipe down.",
+    "While it studies, pictures and messages wait until it is done, and studying stops if the pet gets sick.",
     "The daily alarm at Home is gone.",
     "Swiping sideways at Home leans the head harder the faster you swipe.",
     "The screen is a little less bright at the top level, to save battery."
