@@ -1,0 +1,128 @@
+---
+layout: default
+title: Tamaguito · Update history
+permalink: /tamaguito/changelog/
+body_class: tamaguito-changelog
+hide_header: true
+---
+
+<style>
+  body.tamaguito-changelog #main { display: flex; justify-content: center; }
+  .tg-hist { max-width: 640px; width: 100%; margin: 2em auto; padding: 0 1em; box-sizing: border-box; color: #20171f; }
+  .tg-hist h1 { margin: 0 0 .15em; font-size: 1.7em; }
+  .tg-hist .tg-sub { margin: 0 0 1.2em; color: #5b4f59; }
+  .tg-hist .tg-sub a { color: #e9194c; font-weight: bold; }
+
+  .tg-tools { display: flex; gap: .6em; flex-wrap: wrap; margin-bottom: 1.4em; }
+  .tg-tools input[type=search] {
+    flex: 1 1 200px; min-width: 0; padding: .6em .75em; font-size: 1em; box-sizing: border-box;
+    border: 2px solid #20171f; border-radius: 6px; background: #fff; color: #20171f;
+  }
+  .tg-tools button {
+    padding: .6em 1em; font-size: .95em; font-weight: bold; cursor: pointer;
+    color: #20171f; background: #fbfbf7; border: 2px solid #20171f; border-radius: 6px;
+  }
+  .tg-tools button:hover { background: #20171f; color: #fbfbf7; }
+
+  .tg-timeline { list-style: none; margin: 0; padding: 0 0 0 1.5em; position: relative; }
+  .tg-timeline::before { content: ""; position: absolute; left: .45em; top: .4em; bottom: .4em; width: 2px; background: #20171f; opacity: .25; }
+  .tg-rel { position: relative; margin: 0 0 1em; }
+  .tg-rel::before {
+    content: ""; position: absolute; left: -1.5em; top: 1.05em; width: .9em; height: .9em; box-sizing: border-box;
+    border-radius: 50%; background: #fbfbf7; border: 2px solid #20171f;
+  }
+  .tg-rel.is-latest::before { background: #f95ba7; }
+  .tg-rel details { background: #fbfbf7; border: 2px solid #20171f; border-radius: 8px; }
+  .tg-rel summary {
+    list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: .4em .8em;
+    padding: .8em 1em; border-radius: 8px;
+  }
+  .tg-rel summary::-webkit-details-marker { display: none; }
+  .tg-rel summary:focus-visible { outline: 3px solid #f95ba7; outline-offset: 2px; }
+  .tg-ver { font-size: 1.2em; font-weight: bold; }
+  .tg-badge { font-size: .75em; font-weight: bold; text-transform: uppercase; letter-spacing: .04em;
+    color: #fbfbf7; background: #f95ba7; border-radius: 999px; padding: .15em .7em; }
+  .tg-date { margin-left: auto; color: #5b4f59; font-size: .9em; white-space: nowrap; }
+  .tg-date small { opacity: .8; }
+  .tg-chev { transition: transform .15s; font-size: .9em; }
+  .tg-rel details[open] .tg-chev { transform: rotate(90deg); }
+  .tg-rel ul { margin: 0; padding: 0 1em 1em 2.3em; }
+  .tg-rel li { margin: .35em 0; line-height: 1.4; }
+  .tg-rel mark { background: #ffe27a; color: inherit; border-radius: 2px; }
+  .tg-empty { color: #5b4f59; padding: 1em 0; }
+  @media (max-width: 420px) { .tg-date { margin-left: 0; flex-basis: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .tg-chev { transition: none; } }
+</style>
+
+<div class="tg-hist">
+  <h1>Update history</h1>
+  <p class="tg-sub">What changed in every Tamaguito firmware, newest first.
+    To update your device, go to the <a href="{{ '/tamaguito/flash/' | relative_url }}">update page</a>.</p>
+
+  <div class="tg-tools">
+    <input type="search" id="tg-q" placeholder="Search changes (try: study, WiFi, alarm)" aria-label="Search changes">
+    <button type="button" id="tg-all">Expand all</button>
+  </div>
+
+  <ol class="tg-timeline" id="tg-list" aria-live="polite"><li class="tg-empty">Loading…</li></ol>
+</div>
+
+<script>
+  (function () {
+    var list = document.getElementById('tg-list');
+    var q = document.getElementById('tg-q');
+    var allBtn = document.getElementById('tg-all');
+    var data = [];
+    var fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+    function ago(iso) {
+      var days = Math.round((Date.now() - Date.parse(iso + 'T00:00:00Z')) / 86400000);
+      if (days <= 0) return 'today';
+      if (days === 1) return 'yesterday';
+      if (days < 30) return days + ' days ago';
+      if (days < 365) return Math.round(days / 30) + ' mo ago';
+      return Math.round(days / 365) + ' y ago';
+    }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function mark(text, term) {
+      var t = esc(text);
+      if (!term) return t;
+      var safe = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return t.replace(new RegExp('(' + safe + ')', 'ig'), '<mark>$1</mark>');
+    }
+
+    function render() {
+      var term = q.value.trim();
+      var low = term.toLowerCase();
+      var html = '';
+      data.forEach(function (r, i) {
+        var notes = r.notes.filter(function (n) { return !low || n.toLowerCase().indexOf(low) !== -1 || r.version.indexOf(low) !== -1; });
+        if (!notes.length) return;
+        var open = low ? true : (r._open !== undefined ? r._open : i < 3);
+        html += '<li class="tg-rel' + (i === 0 ? ' is-latest' : '') + '"><details data-i="' + i + '"' + (open ? ' open' : '') + '>' +
+          '<summary><span class="tg-chev" aria-hidden="true">&#9656;</span><span class="tg-ver">v' + esc(r.version) + '</span>' +
+          (i === 0 ? '<span class="tg-badge">Latest</span>' : '') +
+          (r.date ? '<span class="tg-date" title="' + esc(r.date) + '">' + fmt.format(new Date(r.date + 'T00:00:00Z')) + ' <small>· ' + ago(r.date) + '</small></span>' : '') +
+          '</summary><ul>' + notes.map(function (n) { return '<li>' + mark(n, term) + '</li>'; }).join('') + '</ul></details></li>';
+      });
+      list.innerHTML = html || '<li class="tg-empty">Nothing matches "' + esc(term) + '".</li>';
+    }
+
+    list.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (d.tagName === 'DETAILS' && !q.value.trim()) data[+d.dataset.i]._open = d.open;
+    }, true);
+    q.addEventListener('input', render);
+    allBtn.addEventListener('click', function () {
+      var openAll = allBtn.textContent === 'Expand all';
+      data.forEach(function (r) { r._open = openAll; });
+      allBtn.textContent = openAll ? 'Collapse all' : 'Expand all';
+      render();
+    });
+
+    fetch('{{ "/tamaguito/changelog.json" | relative_url }}', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { data = d; render(); })
+      .catch(function () { list.innerHTML = '<li class="tg-empty">Couldn\'t load the history. Try reloading the page.</li>'; });
+  })();
+</script>

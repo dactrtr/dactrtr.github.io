@@ -1,0 +1,75 @@
+[
+  {
+    "version": "0.0.8",
+    "date": "2026-12-03",
+    "notes": [
+      "While the pet studies the screen dims much more, below the lowest brightness in Settings.",
+      "While it studies, pictures and messages wait until it is done, and studying stops if the pet gets sick.",
+      "A swipe down while studying no longer starts the counting lesson.",
+      "The double press of the button at the Playground no longer starts a game when the pet is sick."
+    ]
+  },
+  {
+    "version": "0.0.7",
+    "date": "2026-12-02",
+    "notes": [
+      "The pet asks again, every so often, while it is still hungry or bored.",
+      "New: study with the pet. At School swipe up to start a 15, 25 or 45 minute pomodoro; the screen dims and the pet studies. The counting lesson is now a swipe down.",
+      "The daily alarm at Home is gone.",
+      "Swiping sideways at Home leans the head harder the faster you swipe.",
+      "The screen is a little less bright at the top level, to save battery."
+    ]
+  },
+  {
+    "version": "0.0.6",
+    "date": "2026-12-02",
+    "notes": [
+      "Cover the screen with your hand for a moment to turn it off.",
+      "A touch wakes the screen again.",
+      "Your steps for the day are kept when the device restarts.",
+      "The charging bolt is more reliable.",
+      "The update icon goes away once you have updated.",
+      "Settings > About shows the battery voltage.",
+      "The pet now holds up little pictures on a sign from time to time.",
+      "A message that is only a picture is shown by the pet on its sign instead of a pop-up.",
+      "Touching the screen wakes it more reliably."
+    ]
+  },
+  {
+    "version": "0.0.5",
+    "date": "2026-12-01",
+    "notes": [
+      "The clock now sets itself even on networks that block internet time.",
+      "Messages from the internet arrive more reliably.",
+      "Updating from the web page keeps your pet, settings and WiFi."
+    ]
+  },
+  {
+    "version": "0.0.3",
+    "date": "2026-12-01",
+    "notes": [
+      "New look: round gauges instead of bars, a bigger pet screen, bigger foods and a tidier top bar.",
+      "A Communicating screen shows while the update page talks to your Tamaguito, and the screen stays on while you set up WiFi.",
+      "New graphics."
+    ]
+  },
+  {
+    "version": "0.0.2",
+    "date": "2026-12-01",
+    "notes": [
+      "WiFi: save up to 3 networks from the update page, and forget them in Settings.",
+      "Receive messages from the internet, with a picture.",
+      "Step counting fixed.",
+      "New graphics, a silent pet by default and a smoother ball game."
+    ]
+  },
+  {
+    "version": "0.0.1",
+    "date": "2026-11-24",
+    "notes": [
+      "First release: hatch, feed, pet and care for your Tamaguito.",
+      "Map with school, gym and playground; jankenpo and the ball game at the playground.",
+      "Settings: brightness, sound, alerts, screen off, body color and clock."
+    ]
+  }
+]
