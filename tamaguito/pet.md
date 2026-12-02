@@ -4,6 +4,8 @@ How this file works
 - Start it with a tag to pick a picture: [update-N] [cake] [star] [gift] [moon] [flower].
 - [update-6] is the update picture plus the build number that carries the update: the header icon stays lit only while
   the board runs an older build (the next release is 6, then 7...). Write the number of the release you just published.
+- A tag alone with no text, like [cake], is not a notification: the pet holds the picture up on its sign once.
+  Text after the tag (or [update-N]) shows the message page instead.
 - 80 characters at most, plain ASCII (accents and emoji show as ?).
 - To send nothing, delete the first line: a file with only templates shows no message.
 - Copy a template into the first line to use it. Anything below the first line is ignored.
@@ -11,6 +13,7 @@ How this file works
 
 ## Templates
 
+- [cake]
 - [cake] Happy birthday! The pet misses you a lot
 - [star] You did great today!
 - [gift] A little gift for you, come play

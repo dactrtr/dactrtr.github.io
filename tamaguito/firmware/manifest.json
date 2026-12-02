@@ -1,22 +1,28 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The clock now sets itself even on networks that block internet time.",
-    "Messages from the internet arrive more reliably.",
-    "Updating from the web page keeps your pet, settings and WiFi."
+    "Cover the screen with your hand for a moment to turn it off.",
+    "A touch wakes the screen again.",
+    "Your steps for the day are kept when the device restarts.",
+    "The charging bolt is more reliable.",
+    "The update icon goes away once you have updated.",
+    "Settings > About shows the battery voltage.",
+    "The pet now holds up little pictures on a sign from time to time.",
+    "A message that is only a picture is shown by the pet on its sign instead of a pop-up.",
+    "Touching the screen wakes it more reliably."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.5-boot.bin",
+          "path": "tamaguito-0.0.6-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.5-app.bin",
+          "path": "tamaguito-0.0.6-app.bin",
           "offset": 57344
         }
       ]
