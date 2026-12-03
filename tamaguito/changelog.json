@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.0.11",
+    "date": "2026-12-03",
+    "notes": [
+      "A test release for over-the-air updates: nothing changes."
+    ]
+  },
+  {
     "version": "0.0.10",
     "date": "2026-12-03",
     "notes": [

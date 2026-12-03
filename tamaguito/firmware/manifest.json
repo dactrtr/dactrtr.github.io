@@ -1,21 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The pet studies holding a book, with its new study face.",
-    "New graphics."
+    "A test release for over-the-air updates: nothing changes."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.10-boot.bin",
+          "path": "tamaguito-0.0.11-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.10-app.bin",
+          "path": "tamaguito-0.0.11-app.bin",
           "offset": 57344
         }
       ]
