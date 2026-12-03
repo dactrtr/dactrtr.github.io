@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.0.13",
+    "date": "2026-12-04",
+    "notes": [
+      "Settings > Update link now asks the web if there is a new version, and opens the install page when there is one.",
+      "Standing the device on its side or face down now reacts the right way round: the pet slides into the wall on a side and sleeps face down.",
+      "The update progress screen now shows while a new version installs.",
+      "About shows less technical information."
+    ]
+  },
+  {
     "version": "0.0.12",
     "date": "2026-12-03",
     "notes": [
