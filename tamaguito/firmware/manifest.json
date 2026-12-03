@@ -1,23 +1,23 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Settings > Update link now asks the web if there is a new version, and opens the install page when there is one.",
-    "Standing the device on its side or face down now reacts the right way round: the pet slides into the wall on a side and sleeps face down.",
-    "The update progress screen now shows while a new version installs.",
-    "About shows less technical information."
+    "The clock keeps your time zone: after you set the time once, a clock that lost its time (a battery pulled) is put right by the internet.",
+    "What the pet says about how it feels now shows only when you touch it or wake the screen, not all the time.",
+    "More idle moves: the pet scratches its head, stretches, sways when it is happy and shakes its head when it is sad, always with the face of its mood.",
+    "The sign the pet holds up has a new look."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.13-boot.bin",
+          "path": "tamaguito-0.0.14-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.13-app.bin",
+          "path": "tamaguito-0.0.14-app.bin",
           "offset": 57344
         }
       ]

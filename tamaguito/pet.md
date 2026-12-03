@@ -2,8 +2,8 @@
 How this file works
 - The pet shows the FIRST line that is not a heading, list item, quote, comment or code block, once each time it changes.
 - Start it with a tag to pick a picture: [update-N] [drink] [ticket] [piluchito].
-- [update-13] is the update picture plus the build number that carries the update: the header icon stays lit only while
-  the board runs an older build (the next release is 13, then 14...). Write the number of the release you just published.
+- [update-14] is the update picture plus the build number that carries the update: the header icon stays lit only while
+  the board runs an older build (the next release is 14, then 15...). Write the number of the release you just published.
 - A tag alone with no text, like [drink], is not a notification: the pet holds the picture up on its sign once.
   Text after the tag (or [update-N]) shows the message page instead.
 - 80 characters at most, plain ASCII (accents and emoji show as ?).
@@ -17,4 +17,4 @@ How this file works
 - [drink] Cheers! Time for a break
 - [ticket] You won something, come play
 - [piluchito] No Piluchito today!
-- [update-13] There's a new update available, go to settings and scan the QR
+- [update-14] There's a new update available, go to settings and scan the QR
