@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.0.15",
+    "date": "2026-12-04",
+    "notes": [
+      "Tapping the pet now makes it react to how it feels: it rubs its belly when hungry, rubs an eye or shakes its head when sad, and scratches its head or sways when it is happy.",
+      "Now and then the pet gets up and walks to the other side of the screen.",
+      "The waiting screens (talking to the flasher page and installing an update) have the same look and a new spinner.",
+      "New graphics."
+    ]
+  },
+  {
     "version": "0.0.14",
     "date": "2026-12-04",
     "notes": [
