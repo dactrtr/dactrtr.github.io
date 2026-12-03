@@ -1,0 +1,223 @@
+---
+layout: default
+title: Tamaguito · Send a message
+permalink: /tamaguito/send/
+body_class: tamaguito-send
+hide_header: true
+---
+
+<style>
+  body.tamaguito-send #main { display: flex; justify-content: center; }
+  .tg-send { max-width: 560px; width: 100%; margin: 2em auto; padding: 0 1em; box-sizing: border-box; color: #20171f; }
+  .tg-send h1 { margin: 0 0 .15em; font-size: 1.7em; }
+  .tg-send .tg-sub { margin: 0 0 1.2em; color: #5b4f59; }
+  .tg-send a { color: #e9194c; font-weight: bold; }
+  .tg-card { background: #fbfbf7; border: 2px solid #20171f; border-radius: 8px; padding: 1em; margin: 0 0 1em; }
+  .tg-card h2 { margin: 0 0 .5em; font-size: 1.05em; }
+  .tg-send label { display: block; font-weight: bold; margin: .8em 0 .3em; }
+  .tg-send input[type=text], .tg-send input[type=password], .tg-send input[type=number] {
+    width: 100%; padding: .6em .75em; font-size: 1em; box-sizing: border-box;
+    border: 2px solid #20171f; border-radius: 6px; background: #fff; color: #20171f; font-family: inherit;
+  }
+  .tg-send input[type=number] { width: 6em; }
+  .tg-chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .tg-chips button, .tg-btn {
+    padding: .5em .9em; font-size: .95em; font-weight: bold; cursor: pointer; font-family: inherit;
+    color: #20171f; background: #fbfbf7; border: 2px solid #20171f; border-radius: 6px;
+  }
+  .tg-chips button:hover, .tg-btn:hover:not(:disabled) { background: #20171f; color: #fbfbf7; }
+  .tg-chips button[aria-pressed=true] { background: #f95ba7; }
+  .tg-btn.is-main { background: #20171f; color: #fbfbf7; }
+  .tg-btn.is-main:hover:not(:disabled) { background: #f95ba7; color: #20171f; }
+  .tg-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .tg-send :focus-visible { outline: 3px solid #f95ba7; outline-offset: 2px; }
+  .tg-row { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; margin-top: .9em; }
+  .tg-count { margin-left: auto; font-size: .9em; color: #5b4f59; }
+  .tg-count.is-over { color: #e9194c; font-weight: bold; }
+  .tg-warn { color: #e9194c; font-size: .9em; margin: .3em 0 0; min-height: 1.2em; }
+  .tg-screen {
+    background: #c7d6a3; border: 3px solid #20171f; border-radius: 10px; padding: 1em; min-height: 4.5em;
+    font-family: ui-monospace, Menlo, monospace; color: #20171f; line-height: 1.35; word-break: break-word;
+  }
+  .tg-screen small { display: block; opacity: .7; margin-bottom: .3em; }
+  .tg-now { font-family: ui-monospace, Menlo, monospace; word-break: break-word; margin: 0; }
+  .tg-status { min-height: 1.4em; margin: .6em 0 0; font-weight: bold; }
+  .tg-status.is-ok { color: #1a7f37; }
+  .tg-status.is-err { color: #e9194c; }
+  .tg-help { font-size: .92em; color: #5b4f59; line-height: 1.45; }
+  .tg-help ol { margin: .4em 0 .4em 1.2em; padding: 0; }
+  details.tg-card summary { cursor: pointer; font-weight: bold; }
+</style>
+
+<div class="tg-send">
+  <h1>Send a message</h1>
+  <p class="tg-sub">Write a line and the pet shows it on its next check.
+    <a href="{{ '/tamaguito/flash/' | relative_url }}">Back to the Tamaguito page</a>.</p>
+
+  <div class="tg-card">
+    <h2>Now on the pet</h2>
+    <p class="tg-now" id="now">Loading…</p>
+  </div>
+
+  <div class="tg-card">
+    <h2>New message</h2>
+    <label for="text">Text <span class="tg-help">(plain English letters, up to 80)</span></label>
+    <input type="text" id="text" autocomplete="off" maxlength="200" placeholder="Cheers! Time for a break">
+    <p class="tg-warn" id="warn"></p>
+
+    <label>Picture</label>
+    <div class="tg-chips" id="chips" role="group" aria-label="Picture"></div>
+    <div class="tg-row" id="updRow" hidden>
+      <label for="upd" style="margin:0">Build number</label>
+      <input type="number" id="upd" min="1" max="65535" value="12">
+    </div>
+
+    <label>Preview</label>
+    <div class="tg-screen" id="preview" aria-live="polite"></div>
+
+    <div class="tg-row">
+      <button class="tg-btn is-main" id="send" type="button" disabled>Send</button>
+      <button class="tg-btn" id="clear" type="button">Clear the pet's message</button>
+      <span class="tg-count" id="count">0 / 80</span>
+    </div>
+    <p class="tg-status" id="status" role="status"></p>
+  </div>
+
+  <details class="tg-card" id="tokenBox">
+    <summary>GitHub token</summary>
+    <p class="tg-help">The page saves the message by committing <code>tamaguito/pet.md</code> to the blog, so it needs a token.
+      It stays in this browser only and is sent to GitHub, nowhere else.</p>
+    <ol class="tg-help">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">new fine-grained token</a>.</li>
+      <li>Repository access: only <b>dactrtr.github.io</b>. Permissions: <b>Contents → Read and write</b>.</li>
+      <li>Pick a short expiry, create it and paste it here.</li>
+    </ol>
+    <label for="token">Token</label>
+    <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    <div class="tg-row">
+      <button class="tg-btn" id="saveToken" type="button">Save token</button>
+      <button class="tg-btn" id="forgetToken" type="button">Forget token</button>
+    </div>
+  </details>
+
+  <p class="tg-help">The pet looks for news every 3 hours while its screen is off (and right after a restart), and GitHub
+    can take a few minutes to serve the new file. The same line is shown only once: to show it again, change a word.</p>
+</div>
+
+<script>
+(function () {
+  var REPO = "dactrtr/dactrtr.github.io", BRANCH = "master", FILE = "tamaguito/pet.md";
+  var API = "https://api.github.com/repos/" + REPO + "/contents/" + FILE;
+  var MAX = 80;
+  var TAGS = ["none", "drink", "ticket", "piluchito", "update"];
+  var tag = "none";
+  var $ = function (id) { return document.getElementById(id); };
+  var textEl = $("text"), sendEl = $("send"), statusEl = $("status");
+
+  function store(op, v) {
+    try { return op === "get" ? localStorage.getItem("tgSendToken") : op === "set" ? localStorage.setItem("tgSendToken", v) : localStorage.removeItem("tgSendToken"); }
+    catch (e) { return null; }
+  }
+  function say(msg, kind) { statusEl.textContent = msg; statusEl.className = "tg-status" + (kind ? " is-" + kind : ""); }
+
+  function buildLine() {
+    var t = textEl.value.replace(/\s+/g, " ").trim();
+    var pre = "";
+    if (tag === "update") pre = "[update-" + (parseInt($("upd").value, 10) || 1) + "]";
+    else if (tag !== "none") pre = "[" + tag + "]";
+    return pre && t ? pre + " " + t : pre || t;
+  }
+  function bad(t) { return /[^\x20-\x7e]/.test(t); }
+
+  function refresh() {
+    var t = textEl.value.trim();
+    var n = t.length;
+    $("count").textContent = n + " / " + MAX;
+    $("count").className = "tg-count" + (n > MAX ? " is-over" : "");
+    $("warn").textContent = bad(t) ? "Accents and emoji show as ? on the pet." : (n > MAX ? "Only the first 80 characters are kept." : "");
+    $("updRow").hidden = tag !== "update";
+    var shown = t.slice(0, MAX).replace(/[^\x20-\x7e]/g, "?");
+    var pic = tag === "none" ? "no picture" : "picture: " + tag + (tag === "update" ? " (build " + ($("upd").value || 1) + ")" : "");
+    var box = $("preview");
+    box.textContent = "";
+    var small = document.createElement("small"); small.textContent = pic;
+    box.appendChild(small);
+    box.appendChild(document.createTextNode(shown || (tag === "none" ? "" : "(the pet holds the picture up on its sign)")));
+    sendEl.disabled = !buildLine() || !store("get");
+    sendEl.title = store("get") ? "" : "Save a token first";
+  }
+
+  var chips = $("chips");
+  TAGS.forEach(function (name) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.setAttribute("aria-pressed", name === tag ? "true" : "false");
+    b.addEventListener("click", function () {
+      tag = name;
+      Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      refresh();
+    });
+    chips.appendChild(b);
+  });
+  textEl.addEventListener("input", refresh);
+  $("upd").addEventListener("input", refresh);
+
+  // pet.md = comment block, then the message line, then "## Templates" ...
+  function split(md) {
+    var end = md.indexOf("-->");
+    if (end < 0) return null;
+    end += 3;
+    var h = md.indexOf("\n## ", end);
+    return { head: md.slice(0, end), msg: md.slice(end, h < 0 ? md.length : h).trim(), tail: h < 0 ? "" : md.slice(h + 1) };
+  }
+  function b64(s) { return btoa(s); }  // the file is plain ASCII
+  function unb64(s) { return atob(s.replace(/\s/g, "")); }
+
+  function gh(method, body) {
+    var tok = store("get");
+    var o = { method: method, headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok } };
+    if (body) { o.body = JSON.stringify(body); o.headers["Content-Type"] = "application/json"; }
+    return fetch(API + (method === "GET" ? "?ref=" + BRANCH + "&t=" + Date.now() : ""), o).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "GitHub refused the token (needs Contents: read and write)." : (j.message || "GitHub error " + r.status)); return j; });
+    });
+  }
+
+  function loadNow() {
+    // public raw file: no token needed to read
+    fetch("https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/" + FILE + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (md) { var p = split(md); $("now").textContent = p && p.msg ? p.msg : "(nothing: the pet has no message)"; })
+      .catch(function () { $("now").textContent = "Could not read the file."; });
+  }
+
+  function write(line, doing) {
+    sendEl.disabled = true; $("clear").disabled = true; say(doing + "…");
+    gh("GET").then(function (f) {
+      var p = split(unb64(f.content));
+      if (!p) throw new Error("pet.md has no comment block, edit it by hand.");
+      var md = p.head + "\n\n" + (line ? line + "\n\n" : "") + p.tail;
+      return gh("PUT", { message: line ? "Tamaguito message" : "Tamaguito: clear message", content: b64(md), sha: f.sha, branch: BRANCH });
+    }).then(function () {
+      say(line ? "Sent. The pet will read it on its next check." : "Cleared.", "ok");
+      if (line) textEl.value = "";
+      loadNow();
+    }).catch(function (e) { say(e.message || "Could not save.", "err"); })
+      .then(function () { $("clear").disabled = false; refresh(); });
+  }
+
+  sendEl.addEventListener("click", function () {
+    var line = buildLine().replace(/[^\x20-\x7e]/g, "?");
+    if (line.replace(/^\[[^\]]*\]\s*/, "").length > MAX) line = line.replace(/^(\[[^\]]*\]\s*)?(.*)$/, function (m, a, b) { return (a || "") + b.slice(0, MAX); });
+    write(line, "Sending");
+  });
+  $("clear").addEventListener("click", function () { if (store("get")) write("", "Clearing"); else say("Save a token first.", "err"); });
+  $("saveToken").addEventListener("click", function () {
+    var v = $("token").value.trim();
+    if (!v) return say("Paste the token first.", "err");
+    store("set", v); $("token").value = ""; say("Token saved in this browser.", "ok"); $("tokenBox").open = false; refresh();
+  });
+  $("forgetToken").addEventListener("click", function () { store("del"); say("Token forgotten.", "ok"); $("tokenBox").open = true; refresh(); });
+
+  $("tokenBox").open = !store("get");
+  loadNow(); refresh();
+})();
+</script>

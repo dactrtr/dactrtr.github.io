@@ -1,20 +1,23 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "new_install_prompt_erase": true,
   "changelog": [
-    "A test release for over-the-air updates: nothing changes."
+    "Turn the device on its side and the pet slides into the wall, gets dizzy and loses a little mood. Put it face down and the pet goes to sleep and stays asleep.",
+    "The update screen now shows what is happening: connecting, downloading with a progress bar, installing. Downloads are faster too.",
+    "New words for the pet's messages and reactions.",
+    "New graphics: place backgrounds, title screen and message pictures. Messages use new picture names: drink, ticket and piluchito."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.11-boot.bin",
+          "path": "tamaguito-0.0.12-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.11-app.bin",
+          "path": "tamaguito-0.0.12-app.bin",
           "offset": 57344
         }
       ]
