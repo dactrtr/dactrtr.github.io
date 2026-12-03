@@ -1,23 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "new_install_prompt_erase": true,
   "changelog": [
-    "While the pet studies the screen dims much more, below the lowest brightness in Settings.",
-    "While it studies, pictures and messages wait until it is done, and studying stops if the pet gets sick.",
-    "A swipe down while studying no longer starts the counting lesson.",
-    "The double press of the button at the Playground no longer starts a game when the pet is sick."
+    "New Volume setting for the buzzer, with four levels. The Settings list has a new order: brightness, volume, sound and alerts as icons, then Screen off as a row.",
+    "The pet studies with a new face, in study time and in the counting lesson.",
+    "New graphics."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.8-boot.bin",
+          "path": "tamaguito-0.0.9-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.8-app.bin",
+          "path": "tamaguito-0.0.9-app.bin",
           "offset": 57344
         }
       ]

@@ -1,0 +1,8 @@
+{
+  "version": "0.0.9",
+  "build": 9,
+  "size": 2244128,
+  "sha256": "4a2d91f17b0cfb342f8660d7a62a44ed940d3b0351b4d4cec67bc98f6808accc",
+  "sig": "304402205b86fb6ca7140c3cfe5af17e80b0c3dc32a410b5cbf2d9f00a54da138761034c02206f08495a4b05caede0f5ace21fb91ac3b8adfb07747ca6a4154149254176647d",
+  "file": "tamaguito-0.0.9-ota.bin"
+}

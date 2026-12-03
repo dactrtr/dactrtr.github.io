@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.0.9",
+    "date": "2026-12-03",
+    "notes": [
+      "New Volume setting for the buzzer, with four levels. The Settings list has a new order: brightness, volume, sound and alerts as icons, then Screen off as a row.",
+      "The pet studies with a new face, in study time and in the counting lesson.",
+      "New graphics."
+    ]
+  },
+  {
     "version": "0.0.8",
     "date": "2026-12-03",
     "notes": [
