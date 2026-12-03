@@ -1,10 +1,9 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "new_install_prompt_erase": true,
   "changelog": [
-    "New Volume setting for the buzzer, with four levels. The Settings list has a new order: brightness, volume, sound and alerts as icons, then Screen off as a row.",
-    "The pet studies with a new face, in study time and in the counting lesson.",
+    "The pet studies holding a book, with its new study face.",
     "New graphics."
   ],
   "builds": [
@@ -12,11 +11,11 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.9-boot.bin",
+          "path": "tamaguito-0.0.10-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.9-app.bin",
+          "path": "tamaguito-0.0.10-app.bin",
           "offset": 57344
         }
       ]
