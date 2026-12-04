@@ -1,11 +1,13 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Tapping the pet now makes it react to how it feels: it rubs its belly when hungry, rubs an eye or shakes its head when sad, and scratches its head or sways when it is happy.",
-    "Now and then the pet gets up and walks to the other side of the screen.",
-    "The waiting screens (talking to the flasher page and installing an update) have the same look and a new spinner.",
+    "The egg is back on the title screen, rocking on the hill.",
+    "A new egg now hatches after 3 minutes or 20 steps.",
+    "A factory reset keeps your saved WiFi networks, and up to 5 networks can be saved (it was 3). It also ends a pomodoro, so the screen no longer stays dim.",
+    "The pet stays where it stands when it eats or cheers, instead of going back to the middle.",
+    "The sign the pet holds up shows its frame again.",
     "New graphics."
   ],
   "builds": [
@@ -13,11 +15,11 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.15-boot.bin",
+          "path": "tamaguito-0.0.16-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.15-app.bin",
+          "path": "tamaguito-0.0.16-app.bin",
           "offset": 57344
         }
       ]
