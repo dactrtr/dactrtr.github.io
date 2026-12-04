@@ -1,13 +1,11 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The egg is back on the title screen, rocking on the hill.",
-    "A new egg now hatches after 3 minutes or 20 steps.",
-    "A factory reset keeps your saved WiFi networks, and up to 5 networks can be saved (it was 3). It also ends a pomodoro, so the screen no longer stays dim.",
-    "The pet stays where it stands when it eats or cheers, instead of going back to the middle.",
-    "The sign the pet holds up shows its frame again.",
+    "The brightest screen level was flickery, so it is gone: there are four brightness levels now, and the old top one counts as the new top.",
+    "When the study time ends and sound is off (or it is a quiet hour), the screen flashes instead of beeping.",
+    "Jankenpo and the ball game now stop if the pet gets sick or the screen turns off.",
     "New graphics."
   ],
   "builds": [
@@ -15,11 +13,11 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.16-boot.bin",
+          "path": "tamaguito-0.0.17-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.16-app.bin",
+          "path": "tamaguito-0.0.17-app.bin",
           "offset": 57344
         }
       ]

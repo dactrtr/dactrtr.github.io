@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.0.17",
+    "date": "2026-12-04",
+    "notes": [
+      "The brightest screen level was flickery, so it is gone: there are four brightness levels now, and the old top one counts as the new top.",
+      "When the study time ends and sound is off (or it is a quiet hour), the screen flashes instead of beeping.",
+      "Jankenpo and the ball game now stop if the pet gets sick or the screen turns off.",
+      "New graphics."
+    ]
+  },
+  {
     "version": "0.0.16",
     "date": "2026-12-04",
     "notes": [
