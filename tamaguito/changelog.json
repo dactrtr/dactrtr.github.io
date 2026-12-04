@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.0.22",
+    "date": "2026-12-05",
+    "notes": [
+      "A new egg now always has a different look from the pet before it."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
