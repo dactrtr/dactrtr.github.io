@@ -1,20 +1,21 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "new_install_prompt_erase": true,
   "changelog": [
-    "All eleven body colors now show up in Settings \u2192 Color (only the first eight did)."
+    "The screen now wakes up right away when you touch it or press the button, even while the pet is checking the internet in the background.",
+    "The color and food pickers have room for many more choices."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.20-boot.bin",
+          "path": "tamaguito-0.0.21-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.20-app.bin",
+          "path": "tamaguito-0.0.21-app.bin",
           "offset": 57344
         }
       ]

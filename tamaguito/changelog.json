@@ -77,6 +77,14 @@
     ]
   },
   {
+    "version": "0.0.21",
+    "date": "2026-12-04",
+    "notes": [
+      "The screen now wakes up right away when you touch it or press the button, even while the pet is checking the internet in the background.",
+      "The color and food pickers have room for many more choices."
+    ]
+  },
+  {
     "version": "0.0.12",
     "date": "2026-12-03",
     "notes": [
