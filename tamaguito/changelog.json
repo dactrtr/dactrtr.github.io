@@ -70,6 +70,13 @@
     ]
   },
   {
+    "version": "0.0.20",
+    "date": "2026-12-04",
+    "notes": [
+      "All eleven body colors now show up in Settings → Color (only the first eight did)."
+    ]
+  },
+  {
     "version": "0.0.12",
     "date": "2026-12-03",
     "notes": [
