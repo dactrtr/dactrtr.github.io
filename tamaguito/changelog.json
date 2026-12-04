@@ -7,6 +7,16 @@
     ]
   },
   {
+    "version": "0.0.23",
+    "date": "2026-12-05",
+    "notes": [
+      "Every pet now has a name: a first name from its face and a surname from its color, like Sepo Teal. The color is picked when the egg is laid, so Settings no longer has a Color page.",
+      "The new Pets page in Settings keeps a card for the pet you have and for the ones that are gone: photo, age, weight, stage and how it died.",
+      "A new pet says its name when it hatches.",
+      "Pets can now also get sick and die of boredom, of not being smart enough (adults), of obesity or of being too thin. They get sick faster and die sooner when not cured: 3 hours without food, 12 hours sick."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
