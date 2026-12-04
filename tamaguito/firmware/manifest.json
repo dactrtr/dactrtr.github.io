@@ -1,23 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The brightest screen level was flickery, so it is gone: there are four brightness levels now, and the old top one counts as the new top.",
-    "When the study time ends and sound is off (or it is a quiet hour), the screen flashes instead of beeping.",
-    "Jankenpo and the ball game now stop if the pet gets sick or the screen turns off.",
-    "New graphics."
+    "A full and happy pet now dances: it shuffles side to side, nods its head and pumps its arms.",
+    "At the gym the flex is now an abdominals pose, with the arms by the belly.",
+    "When the study time ends, the pet holds up a sign to celebrate. Random signs no longer pop up right on top of the chime."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.17-boot.bin",
+          "path": "tamaguito-0.0.18-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.17-app.bin",
+          "path": "tamaguito-0.0.18-app.bin",
           "offset": 57344
         }
       ]
