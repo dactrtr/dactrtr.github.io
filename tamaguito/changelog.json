@@ -61,6 +61,15 @@
     ]
   },
   {
+    "version": "0.0.19",
+    "date": "2026-12-04",
+    "notes": [
+      "New graphics: three new pet faces (a duck, a frog and a cat), picked at random for each new egg, and the apple has shading.",
+      "Eleven body colors to pick from in Settings.",
+      "Holding a hand on the title screen turns the screen off, like on the main screen."
+    ]
+  },
+  {
     "version": "0.0.12",
     "date": "2026-12-03",
     "notes": [

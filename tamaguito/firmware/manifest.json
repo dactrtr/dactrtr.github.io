@@ -1,22 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.18",
+  "version": "0.0.19",
   "new_install_prompt_erase": true,
   "changelog": [
-    "A full and happy pet now dances: it shuffles side to side, nods its head and pumps its arms.",
-    "At the gym the flex is now an abdominals pose, with the arms by the belly.",
-    "When the study time ends, the pet holds up a sign to celebrate. Random signs no longer pop up right on top of the chime."
+    "New graphics: three new pet faces (a duck, a frog and a cat), picked at random for each new egg, and the apple has shading.",
+    "Eleven body colors to pick from in Settings.",
+    "Holding a hand on the title screen turns the screen off, like on the main screen."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.18-boot.bin",
+          "path": "tamaguito-0.0.19-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.18-app.bin",
+          "path": "tamaguito-0.0.19-app.bin",
           "offset": 57344
         }
       ]
