@@ -1,20 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.28",
+  "version": "0.0.29",
   "new_install_prompt_erase": true,
   "changelog": [
-    "In rock, paper, scissors the hand that throws the sign now sits higher, next to the head."
+    "New graphics: the loading screen background shows in the pet's green screen color instead of black."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.28-boot.bin",
+          "path": "tamaguito-0.0.29-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.28-app.bin",
+          "path": "tamaguito-0.0.29-app.bin",
           "offset": 57344
         }
       ]

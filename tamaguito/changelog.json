@@ -57,6 +57,13 @@
     ]
   },
   {
+    "version": "0.0.29",
+    "date": "2026-12-05",
+    "notes": [
+      "New graphics: the loading screen background shows in the pet's green screen color instead of black."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
