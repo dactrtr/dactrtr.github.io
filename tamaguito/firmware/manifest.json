@@ -1,22 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.26",
+  "version": "0.0.27",
   "new_install_prompt_erase": true,
   "changelog": [
-    "New graphics: four new foods (onigiri, ice cream, donut and broccoli).",
-    "Every pet now has one food it really dislikes. Eating it often makes the pet queasy and then sick, so watch what you feed.",
-    "The Pets page is gone from Settings: the album at Home has all the pets that are gone."
+    "New graphics: a new pet face, Jota, picked at random for new eggs, and new drawings for the foods."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.26-boot.bin",
+          "path": "tamaguito-0.0.27-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.26-app.bin",
+          "path": "tamaguito-0.0.27-app.bin",
           "offset": 57344
         }
       ]
