@@ -1,23 +1,21 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Every pet now has a name: a first name from its face and a surname from its color, like Sepo Teal. The color is picked when the egg is laid, so Settings no longer has a Color page.",
-    "The new Pets page in Settings keeps a card for the pet you have and for the ones that are gone: photo, age, weight, stage and how it died.",
-    "A new pet says its name when it hatches.",
-    "Pets can now also get sick and die of boredom, of not being smart enough (adults), of obesity or of being too thin. They get sick faster and die sooner when not cured: 3 hours without food, 12 hours sick."
+    "Swipe up at Home to open the album of the pets that are gone: each one in a picture frame on its favorite place, with its name, age, weight and how it died. Swipe sideways for the others, tap to close.",
+    "Every pet now has a favorite place, picked when its egg is laid."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.23-boot.bin",
+          "path": "tamaguito-0.0.24-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.23-app.bin",
+          "path": "tamaguito-0.0.24-app.bin",
           "offset": 57344
         }
       ]

@@ -17,6 +17,14 @@
     ]
   },
   {
+    "version": "0.0.24",
+    "date": "2026-12-05",
+    "notes": [
+      "Swipe up at Home to open the album of the pets that are gone: each one in a picture frame on its favorite place, with its name, age, weight and how it died. Swipe sideways for the others, tap to close.",
+      "Every pet now has a favorite place, picked when its egg is laid."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
