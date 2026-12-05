@@ -34,6 +34,15 @@
     ]
   },
   {
+    "version": "0.0.26",
+    "date": "2026-12-05",
+    "notes": [
+      "New graphics: four new foods (onigiri, ice cream, donut and broccoli).",
+      "Every pet now has one food it really dislikes. Eating it often makes the pet queasy and then sick, so watch what you feed.",
+      "The Pets page is gone from Settings: the album at Home has all the pets that are gone."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
