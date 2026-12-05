@@ -1,21 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.24",
+  "version": "0.0.25",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Swipe up at Home to open the album of the pets that are gone: each one in a picture frame on its favorite place, with its name, age, weight and how it died. Swipe sideways for the others, tap to close.",
-    "Every pet now has a favorite place, picked when its egg is laid."
+    "A pet that reaches the top in both strength and brains can now leave for good, smiling. It shows up in the album as Escaped.",
+    "The album and the Pets page show each pet's own colors.",
+    "New graphics: the loading screen."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.24-boot.bin",
+          "path": "tamaguito-0.0.25-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.24-app.bin",
+          "path": "tamaguito-0.0.25-app.bin",
           "offset": 57344
         }
       ]

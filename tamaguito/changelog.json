@@ -25,6 +25,15 @@
     ]
   },
   {
+    "version": "0.0.25",
+    "date": "2026-12-05",
+    "notes": [
+      "A pet that reaches the top in both strength and brains can now leave for good, smiling. It shows up in the album as Escaped.",
+      "The album and the Pets page show each pet's own colors.",
+      "New graphics: the loading screen."
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2026-12-04",
     "notes": [
