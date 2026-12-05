@@ -1,20 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "0.0.27",
+  "version": "0.0.28",
   "new_install_prompt_erase": true,
   "changelog": [
-    "New graphics: a new pet face, Jota, picked at random for new eggs, and new drawings for the foods."
+    "In rock, paper, scissors the hand that throws the sign now sits higher, next to the head."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-0.0.27-boot.bin",
+          "path": "tamaguito-0.0.28-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-0.0.27-app.bin",
+          "path": "tamaguito-0.0.28-app.bin",
           "offset": 57344
         }
       ]
