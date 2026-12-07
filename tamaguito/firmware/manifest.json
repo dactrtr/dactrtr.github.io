@@ -1,20 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Poop is cleaned with a tap now, not by wiping a finger over it: tap it once, or twice for a big one. A swipe over a poop is just a swipe."
+    "Poop no longer lines up along the bottom: it now lands in different spots around the floor, and the ones lower down are in front."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-1.0.1-boot.bin",
+          "path": "tamaguito-1.0.2-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-1.0.1-app.bin",
+          "path": "tamaguito-1.0.2-app.bin",
           "offset": 57344
         }
       ]
