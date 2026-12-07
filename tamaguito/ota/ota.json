@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "build": 30,
-  "size": 2421424,
-  "sha256": "644bae320f4abd5e5dffd39baaebc4eaa0c0bd6da5abbfa3c3110cff9d717d7b",
-  "sig": "30440220406fe6c57c83e038aec12425a12ed70d6b471e7f95166f2e03f72a03b0fe6dbe02202f4eac6fdd4225227a50e91850e7ed81d3c4a396b42478c53dfb4e199ae2af35",
-  "file": "tamaguito-1.0.0-ota.bin"
+  "version": "1.0.1",
+  "build": 31,
+  "size": 2421200,
+  "sha256": "1175e40ede1b4d466450e483ce4170f9e5f501ead65fccf7adb616d0761fae5e",
+  "sig": "3046022100ddee9a2c73ab6a735511f4742c1036aa80c4383e3ead2db050e7bcc8086b4070022100cccf41d8155e0c98bce5f4a585f3cade0715cc9a9d331460217f2c807ecc7a88",
+  "file": "tamaguito-1.0.1-ota.bin"
 }

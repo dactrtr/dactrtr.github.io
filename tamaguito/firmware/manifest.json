@@ -1,21 +1,20 @@
 {
   "name": "Tamaguito",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Version 1.0! Eating now has consequences: the pet poops a little while later, small or big, and treats make more and bigger ones (and cheer it up a little). Wipe a finger over a poop to clean it; a big one takes two wipes. Leave the floor messy and the pet gets unhappy, flies and a stink show up, and it can end up ill from the dirt. Now and then a golden poop shows up, and cleaning it up is a real mood boost.",
-    "New graphics: the poop, the flies and the stink, and the sign the pet holds up has a little margin around its picture."
+    "Poop is cleaned with a tap now, not by wiping a finger over it: tap it once, or twice for a big one. A swipe over a poop is just a swipe."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-1.0.0-boot.bin",
+          "path": "tamaguito-1.0.1-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-1.0.0-app.bin",
+          "path": "tamaguito-1.0.1-app.bin",
           "offset": 57344
         }
       ]
