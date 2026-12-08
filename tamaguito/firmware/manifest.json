@@ -1,20 +1,22 @@
 {
   "name": "Tamaguito",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Poop no longer lines up along the bottom: it now lands in different spots around the floor, and the ones lower down are in front."
+    "Studying now tires the pet out a little: each lesson costs a bit of mood on top of the hunger, so it is harder to max everything.",
+    "Choose how long to study: the study timer now uses hours and minutes columns like the clock, from 5 minutes up to 3 h 55 min.",
+    "A pet's favorite food is always a treat now, never a vegetable."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-1.0.2-boot.bin",
+          "path": "tamaguito-1.0.3-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-1.0.2-app.bin",
+          "path": "tamaguito-1.0.3-app.bin",
           "offset": 57344
         }
       ]

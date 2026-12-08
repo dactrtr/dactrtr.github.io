@@ -7,6 +7,15 @@
     ]
   },
   {
+    "version": "1.0.3",
+    "date": "2026-12-08",
+    "notes": [
+      "Studying now tires the pet out a little: each lesson costs a bit of mood on top of the hunger, so it is harder to max everything.",
+      "Choose how long to study: the study timer now uses hours and minutes columns like the clock, from 5 minutes up to 3 h 55 min.",
+      "A pet's favorite food is always a treat now, never a vegetable."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-07",
     "notes": [
