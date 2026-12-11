@@ -1,22 +1,21 @@
 {
   "name": "Tamaguito",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "new_install_prompt_erase": true,
   "changelog": [
-    "Studying now tires the pet out a little: each lesson costs a bit of mood on top of the hunger, so it is harder to max everything.",
-    "Choose how long to study: the study timer now uses hours and minutes columns like the clock, from 5 minutes up to 3 h 55 min.",
-    "A pet's favorite food is always a treat now, never a vegetable."
+    "The clock now puts itself right over WiFi after the pet runs out of battery. If the time is still wrong after this update, set it by hand once and let the screen turn off.",
+    "Two new pet colors: Adedas and Tish, in place of lcd and grey."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-1.0.3-boot.bin",
+          "path": "tamaguito-1.0.4-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-1.0.3-app.bin",
+          "path": "tamaguito-1.0.4-app.bin",
           "offset": 57344
         }
       ]

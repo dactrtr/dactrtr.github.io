@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.4",
+    "date": "2026-12-11",
+    "notes": [
+      "The clock now puts itself right over WiFi after the pet runs out of battery. If the time is still wrong after this update, set it by hand once and let the screen turn off.",
+      "Two new pet colors: Adedas and Tish, in place of lcd and grey."
+    ]
+  },
+  {
     "version": "1.0.2",
     "date": "2026-12-08",
     "notes": [
