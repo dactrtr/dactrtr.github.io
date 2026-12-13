@@ -1,21 +1,21 @@
 {
   "name": "Tamaguito",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "new_install_prompt_erase": true,
   "changelog": [
-    "The clock now puts itself right over WiFi after the pet runs out of battery. If the time is still wrong after this update, set it by hand once and let the screen turn off.",
-    "Two new pet colors: Adedas and Tish, in place of lcd and grey."
+    "Playing and studying now help the pet slim down. The ball game burns the most, then jankenpo, then lessons.",
+    "A study timer burns a little for every 5 minutes, even if you stop it early."
   ],
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "tamaguito-1.0.4-boot.bin",
+          "path": "tamaguito-1.0.5-boot.bin",
           "offset": 0
         },
         {
-          "path": "tamaguito-1.0.4-app.bin",
+          "path": "tamaguito-1.0.5-app.bin",
           "offset": 57344
         }
       ]

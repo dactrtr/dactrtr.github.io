@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.5",
+    "date": "2026-12-13",
+    "notes": [
+      "Playing and studying now help the pet slim down. The ball game burns the most, then jankenpo, then lessons.",
+      "A study timer burns a little for every 5 minutes, even if you stop it early."
+    ]
+  },
+  {
     "version": "1.0.4",
     "date": "2026-12-11",
     "notes": [
